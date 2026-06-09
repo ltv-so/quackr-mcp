@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.quackr/quackr",
+  "description": "Virtual phone numbers for SMS verification and OTP receipt. Provision numbers, receive SMS, and release them back to the pool.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/ltv-so/quackr-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://quackr.io",
+  "remotes": [
+    {
+      "type": "sse",
+      "url": "https://mcp.quackr.io/sse",
+      "headers": [
+        {
+          "name": "x-api-key",
+          "description": "Quackr API key from your profile page at quackr.io",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

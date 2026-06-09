@@ -1,0 +1,57 @@
+# Quackr MCP Server
+
+Official MCP server for [Quackr](https://quackr.io) — virtual phone numbers for SMS verification, OTP receipt, and number management. Use Claude (or any MCP-compatible client) to provision numbers, receive SMS, and release numbers programmatically.
+
+**Hosted endpoint:** `https://mcp.quackr.io/sse`
+**Transport:** SSE (Server-Sent Events)
+**Auth:** `x-api-key` header
+
+## Tools
+
+| Tool | Description |
+|---|---|
+| `provision_number` | Reserve a new virtual number for a given service/country |
+| `receive_sms` | Poll for incoming SMS on a provisioned number |
+| `check_messages` | Retrieve message history for a number |
+| `release_number` | Return a number to the pool when finished |
+
+## Getting an API Key
+
+1. Sign in at [quackr.io](https://quackr.io)
+2. Open your profile page
+3. Copy the API key from the API section
+
+## Claude Desktop / Claude Code Setup
+
+Add to your `~/.claude.json` (or Claude Desktop config):
+
+```json
+{
+  "mcpServers": {
+    "quackr": {
+      "url": "https://mcp.quackr.io/sse",
+      "headers": {
+        "x-api-key": "YOUR_API_KEY_HERE"
+      }
+    }
+  }
+}
+```
+
+## Other MCP Clients
+
+Any client supporting remote SSE MCP servers with custom headers works. Point it at `https://mcp.quackr.io/sse` and pass your key via `x-api-key`.
+
+## REST API
+
+Quackr also exposes a full REST API at `https://api.quackr.io/` — see [`api.quackr.io/swagger.json`](https://api.quackr.io/swagger.json) for the full spec. Same `x-api-key` auth.
+
+## Support
+
+- Website: [quackr.io](https://quackr.io)
+- Issues: file in this repo
+- Email: support@quackr.io
+
+## License
+
+MIT — see [LICENSE](LICENSE).
